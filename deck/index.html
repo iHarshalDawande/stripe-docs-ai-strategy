@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stripe Docs AI Assistant — Product Strategy Concept Note</title>
+<style>
+  :root {
+    --bg: #FAF9F6;
+    --surface: #FFFFFF;
+    --ink: #111827;
+    --muted: #525866;
+    --line: #E4E2DC;
+    --accent: #4338CA;
+    --accent-soft: #EEF2FF;
+    --good: #047857;
+    --good-soft: #ECFDF5;
+    --warn: #B45309;
+    --warn-soft: #FFFBEB;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  .deck {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topbar {
+    height: 56px;
+    padding: 0 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+    flex-shrink: 0;
+  }
+
+  .brand {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  .meta-note {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  .progress {
+    height: 2px;
+    width: 100%;
+    background: var(--line);
+    flex-shrink: 0;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 10%;
+    transition: width 260ms ease;
+  }
+
+  .stage {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 44px 64px 36px;
+    display: none;
+    flex-direction: column;
+    justify-content: flex-start;
+    max-width: 1240px;
+    margin: 0 auto;
+    overflow-y: auto;
+  }
+
+  .slide.active {
+    display: flex;
+    animation: fadeIn 220ms ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--accent);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4.8vw, 60px);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    font-size: clamp(16px, 1.5vw, 20px);
+    line-height: 1.5;
+    color: var(--muted);
+    max-width: 780px;
+    margin-bottom: 28px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px 22px;
+  }
+
+  .card.accent {
+    border-color: #C7D2FE;
+    background: var(--accent-soft);
+  }
+
+  .card.good {
+    border-color: #A7F3D0;
+    background: var(--good-soft);
+  }
+
+  .card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .card p, .card li {
+    font-size: 13.5px;
+    line-height: 1.52;
+    color: var(--muted);
+  }
+
+  .card ul {
+    padding-left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .stat-val {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .stat-val.accent { color: var(--accent); }
+  .stat-val.good { color: var(--good); }
+
+  .stat-label {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 13px;
+  }
+
+  th, td {
+    padding: 11px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+
+  th {
+    background: #F4F3EF;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  .num { text-align: right; font-family: var(--mono); }
+
+  .pill {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .pill.good { background: var(--good-soft); color: var(--good); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); }
+
+  .arch-flow {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin: 10px 0 20px;
+    align-items: stretch;
+  }
+
+  .arch-node {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .arch-node.gate { border-top-color: var(--good); }
+  .arch-node strong { font-size: 12.5px; color: var(--ink); }
+  .arch-node span { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+
+  .bar-row {
+    display: grid;
+    grid-template-columns: 185px 1fr 78px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 11px;
+    font-size: 13px;
+  }
+
+  .bar-track {
+    height: 18px;
+    background: #ECEAE4;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 4px;
+  }
+
+  .bar-fill.muted { background: #9CA3AF; }
+  .bar-fill.good { background: var(--good); }
+
+  .title-hero {
+    justify-content: center;
+    padding-top: 24px;
+  }
+
+  .disclaimer {
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  .footer {
+    height: 58px;
+    padding: 0 36px;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  button.nav-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 140ms ease, border-color 140ms ease;
+  }
+
+  button.nav-btn:hover:not(:disabled) {
+    background: var(--bg);
+    border-color: #C7C4BC;
+  }
+
+  button.nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .counter {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--muted);
+    min-width: 68px;
+    text-align: center;
+  }
+
+  .hint {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    .slide { padding: 24px 20px; }
+    .topbar, .footer { padding: 0 18px; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .arch-flow { grid-template-columns: 1fr 1fr; }
+    .hint { display: none; }
+    .meta-note { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+  <header class="topbar">
+    <div class="brand"><span class="brand-dot"></span> Stripe Docs AI Assistant — Strategy Concept Note</div>
+    <div class="meta-note">Portfolio Case Study · Illustrative Estimates</div>
+  </header>
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="stage" id="stage">
+
+    <!-- Slide 1: Cover -->
+    <section class="slide title-hero active">
+      <div class="kicker">AI Product Strategy Concept Note</div>
+      <h1>Grounded Docs Copilot<br>for Stripe Developers</h1>
+      <p class="subtitle">
+        A version-aware, citation-verified RAG assistant designed to cut time-to-first-API-call,
+        eliminate hallucinated parameters, and deflect L1/L2 integration support tickets at scale.
+      </p>
+      <div class="grid-4" style="max-width: 980px;">
+        <div class="card">
+          <div class="stat-val accent">≤ 0.5%</div>
+          <div class="stat-label">Target hallucinated-parameter rate (release gate)</div>
+        </div>
+        <div class="card">
+          <div class="stat-val accent">-72%</div>
+          <div class="stat-label">Variable LLM cost via routing + semantic cache</div>
+        </div>
+        <div class="card">
+          <div class="stat-val good">$7.24</div>
+          <div class="stat-label">Blended cost / 1K queries at 1M/mo (base case)</div>
+        </div>
+        <div class="card">
+          <div class="stat-val good">7.6x</div>
+          <div class="stat-label">Illustrative ROI vs. ticket deflection at 1M/mo</div>
+        </div>
+      </div>
+      <div class="disclaimer">Independent portfolio concept note · Not affiliated with Stripe, Inc. · All metrics illustrative.</div>
+    </section>
+
+    <!-- Slide 2: Problem -->
+    <section class="slide">
+      <div class="kicker">01 · Problem Space</div>
+      <h2>Why Generic Chatbots Fail on Payment API Docs</h2>
+      <p class="subtitle">Payment integrations are unforgiving: a single wrong parameter, stale webhook schema, or mismatched API version breaks live checkout or compliance.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Version Drift</h3>
+          <p>Pinned API date versions (e.g., <code>2024-06-20</code> vs. <code>2025-02-24</code>) evolve alongside 7+ independent SDK major releases. Naive RAG mixes incompatible snippets.</p>
+        </div>
+        <div class="card">
+          <h3>Cross-Product Flows</h3>
+          <p>Real tasks span Checkout, PaymentIntents, Subscriptions, Connect, Tax, and webhooks. Keyword search forces developers to stitch 4–7 pages manually.</p>
+        </div>
+        <div class="card">
+          <h3>Silent Hallucination Risk</h3>
+          <p>Plausible-sounding invented parameters destroy developer trust faster than returning zero results. A docs copilot must <strong>fail closed</strong> and abstain cleanly.</p>
+        </div>
+      </div>
+      <div class="card accent" style="margin-top: 20px;">
+        <h3>Strategic Product Wedge</h3>
+        <p>Launch inside <strong>Docs Search (<code>Cmd+K</code>)</strong> and the <strong>API Reference side panel</strong> first—capturing peak-intent integration moments before expanding to IDE plugins or CLI.</p>
+      </div>
+    </section>
+
+    <!-- Slide 3: Personas -->
+    <section class="slide">
+      <div class="kicker">02 · Target Users</div>
+      <h2>Three Developer Personas, Three Distinct Risk Profiles</h2>
+      <p class="subtitle">Each persona values accuracy over conversational style, but defines "success" differently.</p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="pill">Primary Wedge</span>
+          <h3 style="margin-top: 10px;">Startup Integrator</h3>
+          <ul>
+            <li><strong>Goal:</strong> Ship working checkout/subscriptions in &lt; 1 day</li>
+            <li><strong>Stack:</strong> Node/Python/Next.js, latest API version</li>
+            <li><strong>Needs:</strong> Copy-pasteable end-to-end snippet + webhook sig check</li>
+            <li><strong>Risk:</strong> Abandonment or insecure webhook handling</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="pill warn">High Stakes</span>
+          <h3 style="margin-top: 10px;">Enterprise Architect</h3>
+          <ul>
+            <li><strong>Goal:</strong> Design Connect, Billing &amp; SCA flows safely</li>
+            <li><strong>Stack:</strong> Pinned older API versions, Java/Go/.NET</li>
+            <li><strong>Needs:</strong> Edge cases, idempotency rules, exact citations</li>
+            <li><strong>Risk:</strong> Compliance or payout audit incidents</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="pill good">High Deflection</span>
+          <h3 style="margin-top: 10px;">Integration Maintainer</h3>
+          <ul>
+            <li><strong>Goal:</strong> Upgrade API versions &amp; debug 402/webhook errors</li>
+            <li><strong>Stack:</strong> Mixed legacy + new SDKs, prod logs</li>
+            <li><strong>Needs:</strong> Version A → B diffs &amp; log-safe error triage</li>
+            <li><strong>Risk:</strong> Pasting live secret keys into prompts</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Metrics -->
+    <section class="slide">
+      <div class="kicker">03 · Success Metrics</div>
+      <h2>Optimize Verified Integration Success—Not Raw Deflection</h2>
+      <p class="subtitle">North Star: <strong>Verified Integration Success Rate (VISR)</strong>—sessions using a cited answer with no reformulation or ticket within 30 min / 24h.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Primary Outcome Metrics (Illustrative Targets)</h3>
+          <table style="margin-top: 10px;">
+            <thead><tr><th>Metric</th><th class="num">Target</th></tr></thead>
+            <tbody>
+              <tr><td>Time to First Successful API Call</td><td class="num">-33% (42 → 28m)</td></tr>
+              <tr><td>Self-Serve Resolution Rate</td><td class="num">≥ 72% (+18pp)</td></tr>
+              <tr><td>Verified Ticket Deflection</td><td class="num">≥ 25% intent</td></tr>
+              <tr><td>Answer CSAT (Thumbs Up)</td><td class="num">≥ 82%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Non-Negotiable Release-Gate Guardrails</h3>
+          <table style="margin-top: 10px;">
+            <thead><tr><th>Guardrail</th><th class="num">Gate</th></tr></thead>
+            <tbody>
+              <tr><td>Citation Precision</td><td class="num">≥ 95%</td></tr>
+              <tr><td>Hallucinated-Parameter Rate</td><td class="num">≤ 0.5%</td></tr>
+              <tr><td>API Version-Mismatch Rate</td><td class="num">≤ 1.0%</td></tr>
+              <tr><td>Safe Abstention Recall</td><td class="num">≥ 90%</td></tr>
+              <tr><td>TTFT / Total Latency p95</td><td class="num">≤ 1.2s / ≤ 4.0s</td></tr>
+              <tr><td>Secret-Leakage Incidents</td><td class="num">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: RAG Architecture -->
+    <section class="slide">
+      <div class="kicker">04 · System Architecture</div>
+      <h2>Hybrid, Version-Aware RAG with Deterministic Verification</h2>
+      <p class="subtitle">Six-stage online pipeline engineered to keep latency under 4s p95 while failing closed when evidence is weak.</p>
+      <div class="arch-flow">
+        <div class="arch-node gate"><strong>1. Input Guard</strong><span>Scrub <code>sk_live_*</code>, PANs, injection filter</span></div>
+        <div class="arch-node"><strong>2. Cache Layer</strong><span>Exact (15%) + semantic (15%) Redis cache</span></div>
+        <div class="arch-node"><strong>3. Hybrid Retrieve</strong><span>BM25 + dense vector, version/lang filter</span></div>
+        <div class="arch-node"><strong>4. Rerank</strong><span>RRF top 25 → cross-encoder top 6</span></div>
+        <div class="arch-node"><strong>5. Model Router</strong><span>75% Tier-1 fast / 25% Tier-2 frontier</span></div>
+        <div class="arch-node gate"><strong>6. Dual Verifier</strong><span>OpenAPI param AST + NLI entailment gate</span></div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Structure-Aware Chunking</h3>
+          <p>Separate parsers for MDX guides, OpenAPI endpoint schemas (never split mid-enum), SDK snippets (language-isolated), and changelog diffs.</p>
+        </div>
+        <div class="card">
+          <h3>Hard Version Isolation</h3>
+          <p>Every chunk carries <code>introduced_in</code> and <code>deprecated_in</code> dates. Retrieval filters to the pinned <code>api_version</code> unless intent is a migration diff.</p>
+        </div>
+        <div class="card">
+          <h3>Fail-Closed Abstention</h3>
+          <p>Unknown OpenAPI param or entailment score &lt; <code>0.82</code> triggers explicit abstention with top 3 direct doc links and a support escalation CTA.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Build vs Buy -->
+    <section class="slide">
+      <div class="kicker">05 · Build vs. Buy</div>
+      <h2>Hybrid Wins: Build the Moat, Buy the Plumbing</h2>
+      <p class="subtitle">Weighted scoring across 6 dimensions (1–5 scale). Weights prioritize accuracy and version control over raw infra savings.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension (Weight)</th>
+            <th class="num">Full Build</th>
+            <th class="num">Full Buy SaaS</th>
+            <th class="num">LLM API Only</th>
+            <th class="num" style="color: var(--accent);">Hybrid (Rec.)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Citation Fidelity &amp; Anti-Hallucination (25%)</td><td class="num">4.5</td><td class="num">2.5</td><td class="num">1.5</td><td class="num"><strong>5.0</strong></td></tr>
+          <tr><td>API Version &amp; SDK Control (20%)</td><td class="num">5.0</td><td class="num">2.0</td><td class="num">1.0</td><td class="num"><strong>5.0</strong></td></tr>
+          <tr><td>Security, Privacy &amp; Compliance (20%)</td><td class="num">5.0</td><td class="num">3.0</td><td class="num">3.0</td><td class="num"><strong>4.5</strong></td></tr>
+          <tr><td>Latency TTFT &amp; Total p95 (15%)</td><td class="num">4.0</td><td class="num">4.0</td><td class="num">2.5</td><td class="num"><strong>4.5</strong></td></tr>
+          <tr><td>3-Year TCO (10%)</td><td class="num">2.0</td><td class="num">4.0</td><td class="num">4.5</td><td class="num"><strong>4.0</strong></td></tr>
+          <tr><td>Time-to-Market (10%)</td><td class="num">1.5</td><td class="num">5.0</td><td class="num">5.0</td><td class="num"><strong>4.0</strong></td></tr>
+          <tr style="background: var(--accent-soft);"><td><strong>Weighted Total (100%)</strong></td><td class="num"><strong>4.08</strong></td><td class="num"><strong>3.13</strong></td><td class="num"><strong>2.50</strong></td><td class="num" style="color: var(--accent);"><strong>4.63</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="grid-2" style="margin-top: 16px;">
+        <div class="card"><h3>Build In-House</h3><p>Doc/OpenAPI/SDK chunkers, version metadata rules, model router, OpenAPI param verifier, secret guardrails, golden eval CI gate.</p></div>
+        <div class="card"><h3>Buy (Managed / Enterprise API)</h3><p>Hybrid vector + BM25 search, Redis semantic cache, cross-encoder reranker API, zero-retention multi-provider Tier-1 &amp; Tier-2 LLMs.</p></div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Unit Economics -->
+    <section class="slide">
+      <div class="kicker">06 · Unit Economics</div>
+      <h2>Routing + Caching Cut Variable Cost by 72%</h2>
+      <p class="subtitle">Illustrative variable cost per 1,000 queries (includes embeddings, reranker, LLM generation, and citation verifier).</p>
+      <div class="card" style="margin-bottom: 18px;">
+        <div class="bar-row"><span>All-Frontier Baseline</span><div class="bar-track"><div class="bar-fill muted" style="width: 100%;"></div></div><span class="num">$12.43</span></div>
+        <div class="bar-row"><span>Conservative (50/50, 15%)</span><div class="bar-track"><div class="bar-fill muted" style="width: 55.5%;"></div></div><span class="num">$6.90</span></div>
+        <div class="bar-row"><span><strong>Base Hybrid (75/25, 30%)</strong></span><div class="bar-track"><div class="bar-fill" style="width: 27.7%;"></div></div><span class="num"><strong>$3.44</strong></span></div>
+        <div class="bar-row" style="margin-bottom: 0;"><span>Aggressive (85/15, 45%)</span><div class="bar-track"><div class="bar-fill good" style="width: 16.3%;"></div></div><span class="num">$2.03</span></div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="stat-val">$0.0008</div>
+          <div class="stat-label">Tier-1 LLM call cost (3.7K in / 550 out, 700 cached)</div>
+        </div>
+        <div class="card">
+          <div class="stat-val">$0.0139</div>
+          <div class="stat-label">Tier-2 Frontier call cost (16.7× Tier-1)</div>
+        </div>
+        <div class="card">
+          <div class="stat-val good">$1.01/mo</div>
+          <div class="stat-label">Corpus embedding refresh (54M corpus, 50.4M/mo delta)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8: Monthly Cost & ROI -->
+    <section class="slide">
+      <div class="kicker">07 · Scale &amp; ROI</div>
+      <h2>Strong Deflection ROI Across 100K → 5M Queries/Month</h2>
+      <p class="subtitle">Base Case (Hybrid Router) assuming conservative 0.25% net ticket deflection (2.5 tickets / 1K queries × $22 blended ticket cost).</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Monthly Volume</th>
+            <th class="num">Variable</th>
+            <th class="num">Infra + Refresh</th>
+            <th class="num">Total Cost</th>
+            <th class="num">Blended / 1K</th>
+            <th class="num">Tickets Deflected</th>
+            <th class="num">Gross Savings</th>
+            <th class="num">ROI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>100,000</strong></td>
+            <td class="num">$344</td>
+            <td class="num">$1,201</td>
+            <td class="num"><strong>$1,545</strong></td>
+            <td class="num">$15.45</td>
+            <td class="num">250</td>
+            <td class="num">$5,500</td>
+            <td class="num"><strong>3.6x</strong></td>
+          </tr>
+          <tr style="background: var(--good-soft);">
+            <td><strong>1,000,000</strong></td>
+            <td class="num">$3,443</td>
+            <td class="num">$3,801</td>
+            <td class="num"><strong>$7,244</strong></td>
+            <td class="num">$7.24</td>
+            <td class="num">2,500</td>
+            <td class="num">$55,000</td>
+            <td class="num" style="color: var(--good);"><strong>7.6x</strong></td>
+          </tr>
+          <tr>
+            <td><strong>5,000,000</strong></td>
+            <td class="num">$17,217</td>
+            <td class="num">$11,501</td>
+            <td class="num"><strong>$28,718</strong></td>
+            <td class="num">$5.74</td>
+            <td class="num">12,500</td>
+            <td class="num">$275,000</td>
+            <td class="num"><strong>9.6x</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="card" style="margin-top: 18px;">
+        <h3>Sensitivity Note (1M Queries/Mo, Blended Cost / 1K)</h3>
+        <p>Even with <strong>0% caching</strong>, Base 75/25 routing stays at <strong>$8.61 / 1K</strong> ($8,610/mo). Moving Tier-2 share from 100% → 25% is the #1 cost lever (saves <strong>$6.85 / 1K</strong> at 30% cache). All figures reproduced by <code>scripts/cost_model.py</code>.</p>
+      </div>
+    </section>
+
+    <!-- Slide 9: Rollout Plan -->
+    <section class="slide">
+      <div class="kicker">08 · Execution Plan</div>
+      <h2>18-Week Phased Rollout with Hard Quality Gates</h2>
+      <p class="subtitle">Zero public traffic until offline golden-set evaluation proves parameter fidelity and abstention recall.</p>
+      <div class="grid-4" style="margin-top: 8px;">
+        <div class="card">
+          <span class="pill">Weeks 1–3</span>
+          <h3 style="margin-top: 10px;">Phase 0: Offline Eval</h3>
+          <p>Build 500-query golden set (lookups, workflows, version diffs, unanswerable, adversarial). Gate: ≥95% citation precision.</p>
+        </div>
+        <div class="card">
+          <span class="pill">Weeks 4–6</span>
+          <h3 style="margin-top: 10px;">Phase 1: Dogfood</h3>
+          <p>Internal Stripe eng &amp; solutions architects shadow real support tickets to calibrate abstention threshold <code>τ</code>.</p>
+        </div>
+        <div class="card">
+          <span class="pill warn">Weeks 7–10</span>
+          <h3 style="margin-top: 10px;">Phase 2: Closed Beta</h3>
+          <p>5% logged-in test-mode developers. Validate secret redaction, UX placement, and snippet copy behavior.</p>
+        </div>
+        <div class="card">
+          <span class="pill good">Weeks 11–18</span>
+          <h3 style="margin-top: 10px;">Phase 3–4: A/B → GA</h3>
+          <p>25% vs 25% controlled test (4 weeks) for ticket lag. Ship to 100% with permanent 5% counterfactual holdout.</p>
+        </div>
+      </div>
+      <div class="card accent" style="margin-top: 20px;">
+        <h3>Graceful Degradation &amp; Kill-Switch</h3>
+        <p>If verifier latency or LLM error rate exceeds 2% over 5 minutes, the UI silently collapses back to deterministic keyword/semantic docs search with zero blocking error banners.</p>
+      </div>
+    </section>
+
+    <!-- Slide 10: Risks & Next Steps -->
+    <section class="slide">
+      <div class="kicker">09 · Risks &amp; Decisions</div>
+      <h2>Key Risks, Mitigations &amp; Recommended Next Steps</h2>
+      <p class="subtitle">Disciplined execution turns documentation accuracy into a compounding product advantage.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Top Risks &amp; Mitigations</h3>
+          <ul>
+            <li><strong>Confident wrong parameter:</strong> OpenAPI AST validation + abstention gate + nightly golden-set CI regressions.</li>
+            <li><strong>Live secret pasted by user:</strong> Pre-cache/pre-LLM regex + entropy scrubber masking keys before egress.</li>
+            <li><strong>Vendor lock-in:</strong> Provider-agnostic LLM adapter + owned ingestion/eval pipeline; self-host trigger at &gt;10M/mo.</li>
+            <li><strong>Novelty-biased ROI:</strong> Permanent 5% global holdout cohort measuring net ticket deflection over a full quarter.</li>
+          </ul>
+        </div>
+        <div class="card good">
+          <h3>Immediate 30-Day Actions</h3>
+          <ul>
+            <li>Approve hybrid architecture split (build chunker/verifier/eval; buy managed vector + enterprise LLM APIs).</li>
+            <li>Assemble 500-query golden evaluation set drawn from top ticket categories and API version migration guides.</li>
+            <li>Stand up Phase 0 prototype and validate cost model against live p50/p95 token distributions.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="disclaimer">Repository artifacts: README.md · docs/01–04 · scripts/cost_model.py · deck/index.html</div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="hint">Navigate: ← / → keys · Space · Home / End</div>
+    <div class="nav-group">
+      <button class="nav-btn" id="prevBtn" aria-label="Previous slide">← Prev</button>
+      <div class="counter" id="counter">01 / 10</div>
+      <button class="nav-btn" id="nextBtn" aria-label="Next slide">Next →</button>
+    </div>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const counter = document.getElementById('counter');
+    const progressFill = document.getElementById('progressFill');
+    let idx = 0;
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function render(newIdx) {
+      idx = Math.max(0, Math.min(slides.length - 1, newIdx));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      counter.textContent = pad(idx + 1) + ' / ' + pad(slides.length);
+      progressFill.style.width = ((idx + 1) / slides.length) * 100 + '%';
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === slides.length - 1;
+    }
+
+    prevBtn.addEventListener('click', () => render(idx - 1));
+    nextBtn.addEventListener('click', () => render(idx + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); render(idx + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); render(idx - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); render(0); }
+      else if (e.key === 'End') { e.preventDefault(); render(slides.length - 1); }
+    });
+
+    let touchStartX = 0;
+    const stage = document.getElementById('stage');
+    stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 50) render(dx < 0 ? idx + 1 : idx - 1);
+    }, { passive: true });
+
+    render(0);
+  })();
+</script>
+</body>
+</html>
