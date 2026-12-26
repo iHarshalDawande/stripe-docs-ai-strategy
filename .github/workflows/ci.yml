@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate cost model JSON output
+        run: |
+          python scripts/cost_model.py --format json | python -c "
+          import json, sys
+          data = json.load(sys.stdin)
+          assert len(data['scenarios']) == 4, 'Expected 4 scenarios'
+          assert data['scenarios'][0]['volumes'][1]['total_monthly_usd'] > 0
+          print('cost_model.py OK:', len(data['scenarios']), 'scenarios')
+          "
+
+      - name: Check relative markdown links
+        run: |
+          python -c "
+          import pathlib, re, sys
+          root = pathlib.Path('.')
+          files = [root / 'README.md'] + sorted((root / 'docs').glob('*.md'))
+          broken = [
+              (str(f), m.group(1))
+              for f in files
+              for m in re.finditer(r'\[[^\]]+\]\(([^)#]+)(?:#[^)]+)?\)', f.read_text(encoding='utf-8'))
+              if not m.group(1).startswith(('http://', 'https://'))
+              and not (f.parent / m.group(1)).resolve().exists()
+          ]
+          if broken:
+              print('Broken links:', broken)
+              sys.exit(1)
+          print('Markdown links OK:', len(files), 'files checked')
+          "
