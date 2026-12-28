@@ -1,17 +1,31 @@
-# AI-Powered Developer Documentation Assistant for Stripe
+<div align="center">
+
+# Stripe Docs Copilot
+
+**Product strategy and hybrid RAG architecture for a citation-backed, version-aware developer documentation assistant.**
 
 [![CI](https://github.com/iHarshalDawande/stripe-docs-ai-strategy/actions/workflows/ci.yml/badge.svg)](https://github.com/iHarshalDawande/stripe-docs-ai-strategy/actions/workflows/ci.yml)
-![License: MIT](https://img.shields.io/badge/License-MIT-117A4B?style=flat-square)
-![Last Commit](https://img.shields.io/github/last-commit/iHarshalDawande/stripe-docs-ai-strategy?style=flat-square&color=1858D6)
+![License: MIT](https://img.shields.io/badge/License-MIT-0f766e?style=flat-square)
+![Last Commit](https://img.shields.io/github/last-commit/iHarshalDawande/stripe-docs-ai-strategy?style=flat-square&color=1d4ed8)
 ![Hybrid RAG](https://img.shields.io/badge/Architecture-Hybrid%20RAG-0F766E?style=flat-square)
-![Python Cost Model](https://img.shields.io/badge/Model-Python%203%20Zero--Dep-374151?style=flat-square)
+![Python Cost Model](https://img.shields.io/badge/Cost%20Model-Python%203-374151?style=flat-square)
 
-> **In Plain English:** A blueprint for an AI helper inside Stripe's developer docs that answers coding questions with exact citations — and says "I'm not sure" instead of inventing broken payment code.
+[Scorecard](#executive-scorecard) · [RAG Architecture](#end-to-end-hybrid-rag--guardrail-architecture) · [Cost Model](#reproduce-the-cost-model) · [Interactive Deck](deck/index.html)
 
-> **Thought Process & Trade-offs (Hiring Managers):** Generic docs chatbots optimize for fluency and fail on pinned API versions. I recommended a **Hybrid build (4.63/5)** with **OpenAPI AST verification**, **semantic caching**, and **model routing** — cutting variable cost by **72.3%** vs. all-frontier LLMs while targeting ≥95% citation precision. All figures are reproducible via `python scripts/cost_model.py`. **Next:** offline golden-set evaluation before staged A/B rollout.
+</div>
 
-> **Portfolio Concept Note — Independent Product Strategy Case Study**
-> This repository is an independent product strategy and AI systems architecture concept note created for portfolio demonstration. It is not affiliated with Stripe, Inc., and is **not** a course submission. All cost, traffic, latency, and support-deflection figures are clearly labeled illustrative estimates reproduced by [scripts/cost_model.py](scripts/cost_model.py).
+<br/>
+
+<details>
+<summary><strong>Framing, trade-offs & methodology</strong></summary>
+
+<br/>
+
+- **Independent concept note:** Not affiliated with Stripe, Inc. All traffic, latency, cost, and deflection figures are clearly labeled illustrative estimates reproduced by [`scripts/cost_model.py`](scripts/cost_model.py).
+- **Key trade-off:** Generic docs chatbots optimize for fluency and fail on pinned API versions. This architecture pairs a **Hybrid build (`4.63 / 5.00`)** with OpenAPI AST verification, semantic caching, and model routing — cutting variable cost by **72.3%** vs. all-frontier LLMs while targeting `≥ 95%` citation precision.
+- **What's next:** An offline golden-set evaluation harness before staged A/B rollout.
+
+</details>
 
 ## Executive Summary
 
@@ -101,3 +115,13 @@ python scripts/cost_model.py --format json
 - **Monthly total cost (100K / 1M / 5M queries):** `$1,545` (`$15.45/1K`) / `$7,244` (`$7.24/1K`) / `$28,718` (`$5.74/1K`)
 - **Corpus embedding refresh (54.0M corpus tokens, 50.4M tokens/mo delta):** `$1.01/mo`
 - **Deflection ROI at 1M queries/mo (illustrative):** `2,500` tickets deflected × `$22.00` = `$55,000` gross savings (`$47,756` net savings, **7.6x ROI**)
+
+---
+
+<div align="center">
+  <a href="https://github.com/iHarshalDawande">
+    <img src="./assets/hrshl-mark.png" alt="hrshl." width="110" />
+  </a>
+  <br/>
+  <sub>Built by <a href="https://github.com/iHarshalDawande">Harshal Dawande</a> · <a href="https://github.com/iHarshalDawande/portfolio-showcase-site">Portfolio</a> · MIT License</sub>
+</div>
