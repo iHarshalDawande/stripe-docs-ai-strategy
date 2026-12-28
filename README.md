@@ -56,7 +56,7 @@ flowchart LR
 
 ## open the deck
 
-open `deck/index.html` directly in any browser (arrow keys navigate, `Print / PDF` exports cleanly). no build step or server required.
+[view the live interactive deck](https://iharshaldawande.github.io/stripe-docs-ai-strategy/deck/) (arrow keys navigate, `Print / PDF` exports cleanly). you can also open `deck/index.html` locally with no build step or server required.
 
 ## license
 
