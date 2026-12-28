@@ -4,6 +4,8 @@ a product strategy and hybrid RAG architecture concept note for a version-aware 
 
 not affiliated with Stripe, Inc. all traffic, cost, latency, and deflection numbers are illustrative estimates reproduced by `scripts/cost_model.py`.
 
+![stripe docs copilot interactive deck](./assets/preview.png)
+
 ## reproduce the cost model
 
 requires Python 3.9+ (standard library only):
