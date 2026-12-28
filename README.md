@@ -123,5 +123,5 @@ python scripts/cost_model.py --format json
     <img src="./assets/hrshl-mark.png" alt="hrshl." width="110" />
   </a>
   <br/>
-  <sub>Built by <a href="https://github.com/iHarshalDawande">Harshal Dawande</a> · <a href="https://github.com/iHarshalDawande/portfolio-showcase-site">Portfolio</a> · MIT License</sub>
+  <sub>Built by <a href="https://github.com/iHarshalDawande">Harshal Dawande</a> · MIT License</sub>
 </div>
