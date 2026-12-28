@@ -1,10 +1,14 @@
 # AI-Powered Developer Documentation Assistant for Stripe
 
-![AI Product Strategy](https://img.shields.io/badge/Domain-AI%20Product%20Strategy-4338CA?style=flat-square)
+[![CI](https://github.com/iHarshalDawande/stripe-docs-ai-strategy/actions/workflows/ci.yml/badge.svg)](https://github.com/iHarshalDawande/stripe-docs-ai-strategy/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-117A4B?style=flat-square)
+![Last Commit](https://img.shields.io/github/last-commit/iHarshalDawande/stripe-docs-ai-strategy?style=flat-square&color=1858D6)
 ![Hybrid RAG](https://img.shields.io/badge/Architecture-Hybrid%20RAG-0F766E?style=flat-square)
-![Model Routing](https://img.shields.io/badge/Optimization-Model%20Routing-1D4ED8?style=flat-square)
 ![Python Cost Model](https://img.shields.io/badge/Model-Python%203%20Zero--Dep-374151?style=flat-square)
-![10-Slide Deck](https://img.shields.io/badge/Presentation-10--Slide%20Deck-B45309?style=flat-square)
+
+> **In Plain English:** A blueprint for an AI helper inside Stripe's developer docs that answers coding questions with exact citations — and says "I'm not sure" instead of inventing broken payment code.
+
+> **Thought Process & Trade-offs (Hiring Managers):** Generic docs chatbots optimize for fluency and fail on pinned API versions. I recommended a **Hybrid build (4.63/5)** with **OpenAPI AST verification**, **semantic caching**, and **model routing** — cutting variable cost by **72.3%** vs. all-frontier LLMs while targeting ≥95% citation precision. All figures are reproducible via `python scripts/cost_model.py`. **Next:** offline golden-set evaluation before staged A/B rollout.
 
 > **Portfolio Concept Note — Independent Product Strategy Case Study**
 > This repository is an independent product strategy and AI systems architecture concept note created for portfolio demonstration. It is not affiliated with Stripe, Inc., and is **not** a course submission. All cost, traffic, latency, and support-deflection figures are clearly labeled illustrative estimates reproduced by [scripts/cost_model.py](scripts/cost_model.py).
